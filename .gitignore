@@ -1,0 +1,17 @@
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+*.joblib
+artifacts/*
+!artifacts/.gitkeep
+reports/*
+!reports/.gitkeep
+data/*
+!data/traffic_signs.npz
+.DS_Store
+*.log
