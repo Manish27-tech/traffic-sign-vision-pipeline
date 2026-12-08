@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roadsign / Scan</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="asphalt"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">▲</span> ROADSIGN <b>/</b> SCAN</div>
+      <div class="top-meta">
+        <span class="pill">classical CV</span>
+        <span id="model-name" class="muted">loading…</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="intro">
+        <p class="eyebrow">4 sign families · 64 × 64 · colour + shape + gradient</p>
+        <h1>Read the road<br /><em>before you drive it.</em></h1>
+        <p class="lede">
+          Upload a sign crop. The pipeline isolates high-saturation paint, measures
+          geometry and colour, adds a gradient fingerprint, then names the sign
+          family with the signal profile behind the call.
+        </p>
+        <div id="metrics" class="metrics"></div>
+        <div class="recipe">
+          <span>01</span> stop
+          <span>02</span> warning
+          <span>03</span> speed
+          <span>04</span> info
+        </div>
+      </section>
+
+      <section class="panel upload-panel">
+        <div class="panel-head">
+          <h2>Roadside intake</h2>
+          <span class="status"><i></i> ready</span>
+        </div>
+
+        <label id="drop-zone" class="drop-zone" for="file-input">
+          <input id="file-input" type="file" accept="image/*" hidden />
+          <div id="preview-wrap" class="preview-wrap hidden">
+            <img id="preview" alt="Sign preview" />
+            <button id="clear" class="clear" type="button" aria-label="Remove image">×</button>
+          </div>
+          <div id="drop-copy" class="drop-copy">
+            <span class="scan-icon">⌖</span>
+            <strong>Drop a sign crop</strong>
+            <span>or click to browse · PNG, JPG, WEBP</span>
+          </div>
+        </label>
+
+        <button id="analyse" class="primary" disabled>Scan sign <span>→</span></button>
+
+        <div class="examples-head">
+          <span class="muted small">Reference crops</span>
+          <span class="muted small">stop · warning · speed · info</span>
+        </div>
+        <div id="examples" class="examples"></div>
+      </section>
+
+      <section id="result-panel" class="panel result-panel hidden" aria-live="polite">
+        <div class="panel-head">
+          <h2>Recognition report</h2>
+          <span id="verdict-pill" class="verdict-pill">—</span>
+        </div>
+
+        <div class="verdict">
+          <span id="verdict-label" class="verdict-label">—</span>
+          <div class="confidence">
+            <span class="muted small">confidence</span>
+            <strong id="confidence-value">—</strong>
+          </div>
+        </div>
+        <p id="verdict-copy" class="verdict-copy"></p>
+
+        <div class="bars">
+          <div class="bars-head"><span>Class probability</span><span>0 → 1</span></div>
+          <div id="probability-bars"></div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <h3>Signal profile</h3>
+            <div id="signals"></div>
+          </div>
+          <div>
+            <h3>Measured crop</h3>
+            <dl id="diagnostics"></dl>
+          </div>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Roadsign / Scan</span>
+      <span>synthetic benchmark · not a road-safety device</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
